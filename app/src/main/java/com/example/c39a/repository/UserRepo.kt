@@ -4,7 +4,6 @@ import com.example.c39a.model.UserModel
 
 interface UserRepo {
 
-
     //authentication
     fun login(
         email: String, password: String,
@@ -13,7 +12,7 @@ interface UserRepo {
 
     fun register(
         email: String, password: String,
-        callback: (Boolean, String, String) -> Unit
+        callback: (Boolean, String, String?) -> Unit
     )
 
     fun logout(callback: (Boolean, String) -> Unit)
