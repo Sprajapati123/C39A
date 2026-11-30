@@ -1,8 +1,11 @@
 import com.example.c39a.model.UserModel
 import com.example.c39a.repository.UserRepo
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
 
 class UserRepoImpl : UserRepo {
 
@@ -79,7 +82,6 @@ class UserRepoImpl : UserRepo {
                     callback(true, "User added")
                 } else {
                     callback(false, "${it.exception}")
-
                 }
             }
     }
@@ -88,11 +90,44 @@ class UserRepoImpl : UserRepo {
         id: String,
         callback: (Boolean, String, UserModel?) -> Unit
     ) {
-        TODO("Not yet implemented")
+        ref.child(id).addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+              if(snapshot.exists()){
+                  var user = snapshot.getValue(UserModel::class.java)
+//                  if(user != null){
+//                      callback(true,"data fetched",user)
+//                  }
+                  user.let {
+                      callback(true,"data fetched",it)
+                  }
+              }
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                callback(false,"${error.message}",null)
+            }
+        })
     }
 
     override fun getAllUser(callback: (Boolean, String, List<UserModel>?) -> Unit) {
-        TODO("Not yet implemented")
+        ref.addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                if(snapshot.exists()){
+                    var allUsers= mutableListOf<UserModel>();
+                    for(user in snapshot.children){
+                        val data = user.getValue(UserModel::class.java)
+                        if(data != null){
+                            allUsers.add(data)
+                        }
+                    }
+                    callback(true,"data fetched",allUsers)
+                }
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                callback(false,"${error.message}",null)
+            }
+        })
     }
 
     override fun editProfile(
@@ -101,7 +136,7 @@ class UserRepoImpl : UserRepo {
         callback: (Boolean, String) -> Unit
     ) {
         ref.child(id)
-            .updateChildren(model).addOnCompleteListener {
+            .updateChildren(model.toMap()).addOnCompleteListener {
                 if (it.isSuccessful) {
                     callback(true, "User updated")
                 } else {
@@ -115,7 +150,15 @@ class UserRepoImpl : UserRepo {
         id: String,
         callback: (Boolean, String) -> Unit
     ) {
-        TODO("Not yet implemented")
+        ref.child(id)
+            .removeValue().addOnCompleteListener {
+                if (it.isSuccessful) {
+                    callback(true, "User deleted")
+                } else {
+                    callback(false, "${it.exception}")
+
+                }
+            }
     }
 
 }
