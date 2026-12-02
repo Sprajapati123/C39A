@@ -1,3 +1,4 @@
+import androidx.lifecycle.MutableLiveData
 import com.example.c39a.model.UserModel
 import com.example.c39a.repository.UserRepo
 import com.google.firebase.auth.FirebaseAuth
@@ -8,6 +9,9 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 
 class UserRepoImpl : UserRepo {
+
+    private val _users = MutableLiveData<UserModel>();
+    val users : MutableLiveData<UserModel> get() = _users;
 
     val auth: FirebaseAuth = FirebaseAuth.getInstance()
     val database: FirebaseDatabase = FirebaseDatabase.getInstance()
