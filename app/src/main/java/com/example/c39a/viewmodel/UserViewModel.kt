@@ -7,7 +7,7 @@ import com.example.c39a.repository.UserRepo
 
 class UserViewModel(val repo: UserRepo) : ViewModel() {
 
-    private val _loading = MutableLiveData<Boolean>()
+    val _loading = MutableLiveData<Boolean>()
     val loading: MutableLiveData<Boolean> get() = _loading
 
     private val _user = MutableLiveData<UserModel?>()

@@ -1,8 +1,10 @@
 package com.example.c39a.view
 
+import UserRepoImpl
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -46,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.c39a.R
 import com.example.c39a.ui.theme.PurpleGrey80
+import com.example.c39a.viewmodel.UserViewModel
 import com.google.firebase.auth.FirebaseAuth
 
 class LoginActivity : ComponentActivity() {
@@ -62,13 +65,12 @@ class LoginActivity : ComponentActivity() {
 @Composable
 fun LoginBody() {
 
-    var username by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
     val context = LocalContext.current
 
-    val firebaseAuth: FirebaseAuth = FirebaseAuth.getInstance()
-    val activity = context as Activity?
+    val userViewModel = remember { UserViewModel(UserRepoImpl()) }
 
 
     Column(
@@ -135,7 +137,7 @@ fun LoginBody() {
 
 
         OutlinedTextField(
-            value = username,
+            value = email,
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = Color.Gray,
                 focusedIndicatorColor = Color.Blue,
@@ -143,7 +145,7 @@ fun LoginBody() {
                 unfocusedContainerColor = Color.Red
             ),
             onValueChange = { name ->
-                username = name
+                email = name
             },
             modifier = Modifier.fillMaxWidth()
         )
@@ -174,7 +176,21 @@ fun LoginBody() {
             ),
             modifier = Modifier.fillMaxWidth(),
             onClick = {
-
+                userViewModel.login(email, password) { success, message ->
+                    if (success) {
+                        val intent = Intent(
+                            context,
+                            DashboardActivity::class.java
+                        )
+                        context.startActivity(intent)
+                    } else {
+                        Toast.makeText(
+                            context,
+                            message,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
             }) {
             Text("Sign in")
         }
