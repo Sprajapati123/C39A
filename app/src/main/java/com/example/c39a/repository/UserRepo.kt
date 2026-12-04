@@ -12,10 +12,7 @@ interface UserRepo {
         callback: (Boolean, String) -> Unit
     )
 
-    fun register(
-        email: String, password: String,
-        callback: (Boolean, String, String?) -> Unit
-    )
+
 
     fun logout(callback: (Boolean, String) -> Unit)
 
@@ -27,6 +24,10 @@ interface UserRepo {
 //    }
 
     //database
+    fun register(
+        email: String, password: String,
+        callback: (Boolean, String, String?) -> Unit
+    )
     fun addUserToDatabase(id: String, model: UserModel,
                           callback: (Boolean, String) -> Unit)
 

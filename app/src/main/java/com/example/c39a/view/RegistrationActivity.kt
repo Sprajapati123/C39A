@@ -1,6 +1,9 @@
 package com.example.c39a.view
 
+import UserRepoImpl
+import android.app.Activity
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -26,14 +29,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.c39a.model.UserModel
 import com.example.c39a.ui.theme.Purple80
 import com.example.c39a.ui.theme.PurpleGrey80
+import com.example.c39a.viewmodel.UserViewModel
 
 class RegistrationActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,6 +58,12 @@ fun RegistrationBody() {
     var lastName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+
+    val context = LocalContext.current
+    val activity = context as Activity
+
+    val userViewModel = remember { UserViewModel(UserRepoImpl()) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -63,6 +75,7 @@ fun RegistrationBody() {
             "Register", style = TextStyle(
                 fontWeight = FontWeight.Bold,
                 fontSize = 22.sp,
+
                 color = PurpleGrey80
             ), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
         )
@@ -149,7 +162,43 @@ fun RegistrationBody() {
                 contentColor = Color.White
             ),
             modifier = Modifier.fillMaxWidth(),
-            onClick = {}) {
+            onClick = {
+
+                userViewModel.register(email, password) { success, message, userId ->
+                    if (success) {
+                        val model = UserModel(
+                            id = userId.toString(),
+                            email = email,
+                            firstName = firstName,
+                            lastName = lastName
+                        )
+                        userViewModel.addUserToDatabase(userId.toString(),model){
+                            success,message->
+                            if(success){
+                                Toast.makeText(
+                                    context,
+                                    message,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                activity?.finish()
+                            }else{
+                                Toast.makeText(
+                                    context,
+                                    message,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                    } else {
+                        Toast.makeText(
+                            context,
+                            message,
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                    }
+                }
+            }) {
             Text("Register")
         }
         Spacer(modifier = Modifier.height(10.dp))
@@ -166,11 +215,14 @@ fun RegistrationBody() {
                     color = PurpleGrey80
                 ), textAlign = TextAlign.Center
             )
-            Text(" Sign in", style = TextStyle(
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
-                color = Color.Blue
-            ),)
+            Text(
+                " Sign in",
+                style = TextStyle(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                    color = Color.Blue
+                ),
+            )
         }
         Spacer(modifier = Modifier.height(50.dp))
 
