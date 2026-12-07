@@ -81,6 +81,7 @@ class UserRepoImpl : UserRepo {
         callback: (Boolean, String) -> Unit
     ) {
 //        val id = ref.push().key.toString()
+//        model.id = id
         ref.child(id)
             .setValue(model).addOnCompleteListener {
                 if (it.isSuccessful) {

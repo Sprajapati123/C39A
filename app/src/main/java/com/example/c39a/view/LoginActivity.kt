@@ -29,6 +29,7 @@ import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -167,6 +168,16 @@ fun LoginBody() {
         )
 
 
+        Spacer(modifier = Modifier.height(10.dp))
+
+        TextButton(onClick = {
+            val intent = Intent(
+                context,
+                ForgetPasswordActivity::class.java
+            )
+
+            context.startActivity(intent)
+        }) { Text("Forget password")}
         Spacer(modifier = Modifier.height(10.dp))
 
         ElevatedButton(
