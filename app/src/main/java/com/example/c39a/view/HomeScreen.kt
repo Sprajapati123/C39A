@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,7 +64,11 @@ fun HomeBody() {
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-
+            if(loading.value){
+                item {
+                    CircularProgressIndicator()
+                }
+            }else{
                 items(allProducts.value!!.size){index->
                     var data = allProducts.value!![index];
                     Column() {
@@ -71,6 +76,8 @@ fun HomeBody() {
                         Text(data.price.toString())
                         Text(data.desc)
                     }
+
+                }
 
             }
 //            item {  }
