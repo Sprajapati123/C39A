@@ -5,4 +5,12 @@ data class ProductModel(
     var productName: String = "",
     var price: Double = 0.0,
     var desc: String = "",
-)
+){
+    fun toMap(): Map<String, Any?> {
+        return mapOf(
+            "productName" to productName,
+            "price" to price,
+            "desc" to desc,
+        )
+    }
+}

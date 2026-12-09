@@ -1,5 +1,7 @@
 package com.example.c39a.view
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -23,6 +25,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 
 class DashboardActivity : ComponentActivity() {
@@ -39,12 +42,18 @@ class DashboardActivity : ComponentActivity() {
 @Composable
 fun DashboardBody() {
 
+    val context = LocalContext.current;
+    val activity = context as Activity
+
     data class BottomBavItem(val label: String, val icon: Int);
 
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(onClick = {}) {
-                Icon(Icons.Default.Add,contentDescription = null)
+            FloatingActionButton(onClick = {
+                val intent = Intent(context, AddProductActivity::class.java)
+                activity.startActivity(intent);
+            }) {
+                Icon(Icons.Default.Add, contentDescription = null)
             }
         },
         topBar = {

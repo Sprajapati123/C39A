@@ -93,6 +93,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".view.AddProductActivity"
+            android:exported="false"
+            android:label="@string/title_activity_add_product"
+            android:theme="@style/Theme.C39A"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
