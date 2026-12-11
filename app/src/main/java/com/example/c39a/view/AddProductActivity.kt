@@ -1,5 +1,6 @@
 package com.example.c39a.view
 
+import android.app.Activity
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -18,7 +19,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -47,9 +50,28 @@ fun AddProductBody() {
     val viewmodel = remember { ProductViewModel(ProductRepoImpl()) }
 
     val context = LocalContext.current
+    val activity = context as Activity
     var name by remember { mutableStateOf("") }
     var price by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
+
+    val id : String? = activity.intent.getStringExtra("id")
+
+    val products =
+        viewmodel.products.observeAsState(initial = null)
+
+    LaunchedEffect(products.value) {
+        viewmodel.getProductByID(id.toString())
+        if(products.value != null){
+            name = products.value!!.productName
+            price = products.value!!.price.toString()
+            description = products.value!!.desc
+        }
+    }
+
+
+
+
     LazyColumn {
         item {
             Spacer(modifier = Modifier.height(20.dp))
@@ -114,22 +136,48 @@ fun AddProductBody() {
             Spacer(modifier = Modifier.height(20.dp))
 
             ElevatedButton(onClick = {
-                val model = ProductModel(
-                    id = "",
-                    productName = name,
-                    price = price.toDouble(),
-                    desc = description
-                )
-                viewmodel.addProduct(model) { success, message ->
-                    if (success) {
-                        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
-                    } else {
-                        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                if(id == null){
+                    val model = ProductModel(
+                        id = "",
+                        productName = name,
+                        price = price.toDouble(),
+                        desc = description
+                    )
+                    viewmodel.addProduct(model) { success, message ->
+                        if (success) {
+                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                            activity.finish()
+                        } else {
+                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
 
+                        }
+                    }
+                }else{
+                    val model = ProductModel(
+                        id = id,
+                        productName = name,
+                        price = price.toDouble(),
+                        desc = description
+                    )
+                    viewmodel.updateProduct(id, model) { success, message ->
+                        if (success) {
+                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                            activity.finish()
+                        } else {
+                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+
+                        }
                     }
                 }
+
             }) {
-                Text("Add Products")
+                if(id == null){
+                    Text("Add Products")
+                }else{
+                    Text("Update Products")
+
+                }
+
             }
         }
     }

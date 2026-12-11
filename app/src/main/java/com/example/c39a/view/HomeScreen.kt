@@ -1,5 +1,7 @@
 package com.example.c39a.view
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -73,6 +75,8 @@ fun HomeBody() {
 
     val context = LocalContext.current
 
+    val activity = context as Activity
+
 
     Scaffold { innerPadding ->
         LazyColumn(
@@ -107,7 +111,13 @@ fun HomeBody() {
                                 verticalArrangement = Arrangement.Center,
                                 modifier = Modifier.weight(1f)
                             ) {
-                                IconButton(onClick = {}) {
+                                IconButton(onClick = {
+                                    val intent = Intent(context, AddProductActivity::class.java);
+                                    intent.putExtra("id",data.id)
+
+
+                                    activity.startActivity(intent)
+                                }) {
                                     Icon(
                                         Icons.Default.Edit,
                                         contentDescription = null,
