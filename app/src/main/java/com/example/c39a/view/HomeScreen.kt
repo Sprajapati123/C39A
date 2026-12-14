@@ -84,6 +84,8 @@ fun HomeBody() {
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
+
+
             if (loading.value) {
                 item {
                     CircularProgressIndicator()
@@ -91,13 +93,17 @@ fun HomeBody() {
             } else {
                 items(allProducts.value!!.size) { index ->
                     var data = allProducts.value!![index];
-                    Card(modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(20.dp)) {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(20.dp)
+                    ) {
                         Row(modifier = Modifier.fillMaxSize()) {
-                            Column(modifier = Modifier
-                                .weight(2f)
-                                .padding(20.dp)) {
+                            Column(
+                                modifier = Modifier
+                                    .weight(2f)
+                                    .padding(20.dp)
+                            ) {
                                 Text(data.productName)
                                 Text(data.price.toString())
                                 Text(data.desc)
@@ -113,7 +119,7 @@ fun HomeBody() {
                             ) {
                                 IconButton(onClick = {
                                     val intent = Intent(context, AddProductActivity::class.java);
-                                    intent.putExtra("id",data.id)
+                                    intent.putExtra("id", data.id)
 
 
                                     activity.startActivity(intent)
@@ -147,7 +153,6 @@ fun HomeBody() {
                     }
 
                 }
-
             }
 //            item {  }
 //            items()

@@ -131,7 +131,7 @@ fun DashboardBody() {
             when (selectedIndex) {
                 0 -> HomeBody()
                 1 -> SearchScreen()
-                2 -> ProfileActivity()
+                2 -> ProfileBody2()
             }
         }
     }
