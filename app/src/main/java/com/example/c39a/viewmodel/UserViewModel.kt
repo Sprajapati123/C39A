@@ -17,6 +17,21 @@ class UserViewModel(val repo: UserRepo) : ViewModel() {
     val allUser: MutableLiveData<List<UserModel>?> get() = _allUser
 
 
+    private val _userId = MutableLiveData<String>()
+    val userId: MutableLiveData<String> get() = _userId
+
+    fun getCurrentUser() {
+        try {
+            _loading.value = true;
+            val response = repo.getCurrentUser()
+            if (response != null) {
+                _userId.value = response
+            }
+        } finally {
+            _loading.value = false
+        }
+    }
+
     //authentication
     fun login(
         email: String, password: String,
@@ -109,31 +124,31 @@ class UserViewModel(val repo: UserRepo) : ViewModel() {
         id: String,
     ) {
         _loading.postValue(true)
-       try {
-           repo.getUserById(id) { success, message, data ->
-               if (success) {
-                   _user.postValue(data)
-               } else {
-                   _user.postValue(null)
-               }
-           }
-       }finally {
-           _loading.postValue(false)
-       }
+        try {
+            repo.getUserById(id) { success, message, data ->
+                if (success) {
+                    _user.postValue(data)
+                } else {
+                    _user.postValue(null)
+                }
+            }
+        } finally {
+            _loading.postValue(false)
+        }
     }
 
 
     fun getAllUser() {
         _loading.postValue(true)
         try {
-            repo.getAllUser  { success, message, data ->
+            repo.getAllUser { success, message, data ->
                 if (success) {
                     _allUser.postValue(data)
                 } else {
                     _allUser.postValue(null)
                 }
             }
-        }finally {
+        } finally {
             _loading.postValue(false)
         }
     }

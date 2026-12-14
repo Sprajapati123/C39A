@@ -1,10 +1,9 @@
 package com.example.c39a.repository
 
 import com.example.c39a.model.UserModel
+import com.google.firebase.auth.FirebaseUser
 
 interface UserRepo {
-
-
 
     //authentication
     fun login(
@@ -40,5 +39,7 @@ interface UserRepo {
     fun editProfile(id: String,model: UserModel,callback: (Boolean, String) -> Unit)
 
     fun deleteUser(id: String,callback: (Boolean, String) -> Unit)
+
+    fun getCurrentUser() : String?
 
 }

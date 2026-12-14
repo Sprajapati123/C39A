@@ -26,6 +26,11 @@ class ProductViewModel(val repo: ProductRepo) : ViewModel() {
 
     private val _loading = MutableLiveData<Boolean>()
     val loading : MutableLiveData<Boolean> get() = _loading
+
+
+
+
+
     fun getAllProduct(){
         _loading.value = true
         repo.getAllProduct { success, msg, products ->
@@ -48,5 +53,7 @@ class ProductViewModel(val repo: ProductRepo) : ViewModel() {
             }
         }
     }
+
+
 
 }
