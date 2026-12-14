@@ -16,7 +16,6 @@ class UserViewModel(val repo: UserRepo) : ViewModel() {
     private val _allUser = MutableLiveData<List<UserModel>?>()
     val allUser: MutableLiveData<List<UserModel>?> get() = _allUser
 
-
     private val _userId = MutableLiveData<String>()
     val userId: MutableLiveData<String> get() = _userId
 
