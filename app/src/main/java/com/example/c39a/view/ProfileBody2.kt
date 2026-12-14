@@ -46,7 +46,7 @@ fun ProfileBody2() {
     val userId = userViewModel.userId.observeAsState(initial = "")
 
     LaunchedEffect(userId) {
-        if (userId == null) {
+        if (userId.value == null) {
             userViewModel.getCurrentUser()
         }
         userViewModel.getUserById(userId.value)
