@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
@@ -68,10 +69,12 @@ fun LoginBody() {
 
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var rememberMe by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
 
     val userViewModel = remember { UserViewModel(UserRepoImpl()) }
+
 
 
     Column(
@@ -168,6 +171,7 @@ fun LoginBody() {
         )
 
 
+
         Spacer(modifier = Modifier.height(10.dp))
 
         TextButton(onClick = {
@@ -177,9 +181,17 @@ fun LoginBody() {
             )
 
             context.startActivity(intent)
-        }) { Text("Forget password")}
+        }) { Text("Forget password") }
         Spacer(modifier = Modifier.height(10.dp))
 
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Checkbox(
+                checked = rememberMe,
+                onCheckedChange = {value->
+                    rememberMe = value
+                })
+            Text("Remember me")
+        }
         ElevatedButton(
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Gray,
@@ -187,8 +199,12 @@ fun LoginBody() {
             ),
             modifier = Modifier.fillMaxWidth(),
             onClick = {
+
                 userViewModel.login(email, password) { success, message ->
                     if (success) {
+                        if(rememberMe){
+
+                        }
                         val intent = Intent(
                             context,
                             DashboardActivity::class.java
