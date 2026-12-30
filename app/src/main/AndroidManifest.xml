@@ -6,7 +6,7 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/facebook"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
@@ -42,33 +42,26 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".view.ProfileActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/title_activity_profile"
             android:theme="@style/Theme.C39A"
             android:windowSoftInputMode="adjustResize" />
+
+
         <activity
             android:name=".view.RegistrationActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/title_activity_registration"
             android:theme="@style/Theme.C39A"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+            android:windowSoftInputMode="adjustResize"/>
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
         <activity
             android:name=".view.DashboardActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/title_activity_splash"
             android:theme="@style/Theme.C39A"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".view.SplashActivity"
@@ -130,6 +123,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:label="@string/title_activity_profile"
+            android:theme="@style/Theme.C39A"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

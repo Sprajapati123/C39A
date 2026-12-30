@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">C39A</string>
+    <string name="app_name">Facebook</string>
     <string name="title_activity_main">MainActivity</string>
     <string name="title_activity_login">LoginActivity</string>
     <string name="title_activity_profile">ProfileActivity</string>
